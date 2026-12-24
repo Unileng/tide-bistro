@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>潮汐食堂 · 海岛试玩</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #167992;
+      color: #69371e;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    .bay {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(#59bde1, #ffefcb 46%, #56d6ce 46%, #147a98 100%);
+    }
+    .coast, .tide { position: absolute; width: 100%; left: 0; }
+    .coast { top: 0; height: 46.1%; }
+    .tide { top: 46%; height: 54%; }
+    .sun {
+      position: absolute;
+      left: 77%;
+      top: 19%;
+      width: clamp(64px, 11vmin, 108px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #fffdde;
+      box-shadow: 0 0 20px 8px #ffebad, 0 0 68px 30px #ffd191aa;
+    }
+    main {
+      --cat: clamp(144px, 27vmin, 200px);
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: calc(18px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+               calc(22px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    }
+    form {
+      position: relative;
+      width: min(100%, 364px);
+      margin-top: calc(var(--cat) * .64);
+      padding: 30px clamp(20px, 6vw, 32px) 8px;
+      border: 3px solid #954d25;
+      border-radius: 32px;
+      background: linear-gradient(#fffbe9, #ffedc7);
+      box-shadow: inset 0 0 0 3px #ffca7c, inset 0 0 0 6px #fff8dc,
+                  0 5px #c98144, 0 8px #803f23, 0 20px 28px #07556e55;
+    }
+    .cat {
+      position: absolute;
+      width: var(--cat);
+      bottom: calc(100% - var(--cat) * .106);
+      left: 50%;
+      transform: translateX(-50%);
+      overflow: visible;
+    }
+    h1 {
+      margin: 0 0 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: .32em;
+      font-size: clamp(30px, 9vw, 40px);
+      line-height: 1.3;
+      letter-spacing: .05em;
+      font-weight: 900;
+      text-shadow: 0 2px #ffc877;
+    }
+    h1::before, h1::after {
+      content: "";
+      width: .54em;
+      height: .54em;
+      background: #efa337;
+      clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
+    }
+    label { display: block; position: relative; }
+    label svg {
+      position: absolute;
+      width: 22px;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    input, button {
+      display: block;
+      width: 100%;
+      height: 52px;
+      font: inherit;
+      border-radius: 17px;
+      font-size: 17px;
+      appearance: none;
+    }
+    input {
+      color: #53341e;
+      padding: 0 12px 0 48px;
+      background: #fffdf6;
+      border: 2px solid #daaa70;
+      box-shadow: inset 0 3px 3px #96470a1a;
+    }
+    input::placeholder { color: #8d7052; }
+    button {
+      margin-top: 16px;
+      border: 2px solid #0c646c;
+      background: linear-gradient(#27b9b5, #0a888d);
+      color: white;
+      box-shadow: inset 0 2px #9af0d9, 0 4px #0b5966, 0 6px 8px #88421233;
+      text-shadow: 0 2px #04636e;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: .08em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px #0b5966; }
+    button:disabled { cursor: progress; filter: saturate(.55); }
+    input:focus-visible, button:focus-visible { outline: 3px solid #116e9b; outline-offset: 3px; }
+    #status {
+      margin: 12px 0 0;
+      min-height: 1.6em;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #923920;
+      overflow-wrap: anywhere;
+    }
+    @media (max-height: 510px) {
+      main { --cat: 110px; }
+      form { padding: 17px 24px 3px; }
+      h1 { font-size: 28px; margin-bottom: 10px; }
+      input, button { height: 44px; }
+      button { margin-top: 10px; font-size: 18px; }
+      #status { margin-top: 8px; }
+    }
+    @media (max-height: 359px) {
+      main { --cat: 88px; padding-top: 6px; padding-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bay" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="coast" viewBox="0 0 900 360" preserveAspectRatio="none">
+      <path fill="#fffdf2" opacity=".8" d="M0 146Q24 115 63 127C74 58 174 63 183 125Q228 108 245 147Q298 146 311 160Q149 174 0 162ZM900 208Q867 170 828 190C818 150 762 153 748 197Q697 187 678 218L900 221Z"/>
+      <path fill="none" stroke="white" stroke-width="5" stroke-linecap="round" d="M248 53q19-4 29 10 6-17 24-19m18 40q12-1 19 8 6-11 16-11"/>
+      <path fill="#78bac0" d="M0 270C126 249 150 346 266 330Q333 318 403 360H0ZM900 253C814 277 825 311 721 323Q651 322 557 360H900Z"/>
+      <path fill="#489899" d="M0 297Q69 272 126 330Q185 340 205 356L0 360ZM900 312Q823 299 776 343L699 360H900Z"/>
+      <path fill="#ffdc96" d="M0 347Q137 341 232 360H0ZM900 348Q835 337 698 360H900Z"/>
+    </svg>
+    <svg class="tide" viewBox="0 0 900 420" preserveAspectRatio="none">
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#ffffd6" stroke-width="4" opacity=".8" d="M8 8h88m46 0h189m239 0h235m-194 12h48m33 0h77m-126 16h63m-49 17h99m-40 16h40"/>
+        <path stroke="#d7fff3" stroke-width="5" opacity=".5" d="M0 46q54 9 120 0m-27 31h56m602 47q47 6 101-1M14 191h89m94 67h105m461 12h42m-176 53h123m-715 44h123"/>
+        <path fill="#48cacb" opacity=".27" d="M0 118C184 143 227 77 427 117S739 162 900 136V218C652 262 507 153 265 217Q122 255 0 219Z"/>
+        <path fill="#115b83" opacity=".22" d="M0 297Q136 348 314 307T630 318Q809 373 900 311V420H0Z"/>
+      </g>
+    </svg>
+  </div>
+  <main>
+    <form id="gate" method="post">
+      <svg class="cat" viewBox="0 0 240 180" aria-hidden="true">
+        <g stroke="#713b24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="#ffae4d" d="M37 88Q25 27 39 16Q51 6 90 39Q120 31 150 39Q189 6 201 16Q215 27 203 88C231 139 181 150 120 150S9 139 37 88Z"/>
+          <path fill="#ff9582" stroke="none" d="M48 70Q39 21 53 31L76 50ZM192 70Q201 21 187 31L164 50Z"/>
+          <path fill="#c66a31" stroke="none" d="M84 43q6 24 14 22t-2-25Zm27-5q8 50 18 0Zm33 2q-10 23-2 25t14-22ZM34 100q31 7 30 1t-25-15Zm172 0q-31 7-30 1t25-15Z"/>
+          <path fill="#fff6dc" stroke="none" d="M41 119Q42 107 72 107C106 107 99 78 120 78S134 107 168 107Q198 107 199 119Q189 148 120 148T41 119Z"/>
+          <g fill="#503126" stroke="none">
+            <ellipse cx="82" cy="88" rx="9" ry="12"/>
+            <ellipse cx="158" cy="88" rx="9" ry="12"/>
+            <circle fill="white" cx="79" cy="84" r="3.5"/>
+            <circle fill="white" cx="155" cy="84" r="3.5"/>
+            <ellipse fill="#ff9881" cx="66" cy="111" rx="12" ry="6"/>
+            <ellipse fill="#ff9881" cx="174" cy="111" rx="12" ry="6"/>
+          </g>
+          <path stroke-width="3.5" fill="#ff9481" d="M112 99Q120 95 128 99L120 106ZM111 115Q120 140 129 115Q120 110 111 115Z"/>
+          <path stroke-width="4" fill="none" d="M103 110Q111 121 120 109Q129 121 137 110M47 112l-25-5m27 15-24 5m168-15 25-5m-27 15 24 5"/>
+          <path fill="#fff7df" d="M41 156C40 127 85 125 88 155Q89 173 66 173T41 156ZM152 155C155 125 200 127 199 156Q198 173 175 173T152 155Z"/>
+          <path fill="none" stroke-width="3.5" d="M56 171v-9m16 10v-10m96 10v-10m16 9v-9"/>
+        </g>
+      </svg>
+      <h1>潮汐食堂</h1>
+      <label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#99622e" stroke-width="2" aria-hidden="true">
+          <path d="M6.5 11V8a5.5 5.5 0 0 1 11 0v3"/>
+          <rect x="4" y="10" width="16" height="11" rx="3" fill="#ffda80"/>
+          <path stroke-linecap="round" d="M12 14.5v2.5"/>
+        </svg>
+        <input id="pass" type="password" placeholder="输入试玩口令" aria-label="试玩口令" aria-describedby="status"
+               autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" required>
+      </label>
+      <button id="enter" type="submit">进入小岛</button>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+  <script src="unlock.js" data-file="419de270ec19bfc5.bin" defer></script>
+</body>
+</html>
