@@ -125,7 +125,8 @@
     }
     button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px #0b5966; }
     button:disabled { cursor: progress; filter: saturate(.55); }
-    input:focus-visible, button:focus-visible { outline: 3px solid #116e9b; outline-offset: 3px; }
+    :is(input, button, a):focus-visible { outline: 3px solid #116e9b; outline-offset: 3px; }
+    #status:empty { display: none; }
     #status {
       margin: 12px 0 0;
       min-height: 1.6em;
@@ -135,6 +136,51 @@
       color: #923920;
       overflow-wrap: anywhere;
     }
+    #request:not([hidden]) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      margin-top: 12px;
+      color: #106369;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+    #request svg { width: 25px; height: 23px; }
+    #request:hover { text-decoration: underline; }
+    #request:active { transform: translateY(2px); }
+    #mailHelp {
+      border-top: 1px dashed #daaa70;
+      padding: 10px 0 6px;
+      text-align: center;
+      font-size: 14px;
+    }
+    #address {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 16px;
+      overflow-wrap: anywhere;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+    #copyEmail {
+      display: inline-block;
+      width: auto;
+      height: 44px;
+      padding: 0 10px;
+      margin: 0;
+      background: transparent;
+      color: #106369;
+      border: 0;
+      box-shadow: none;
+      text-shadow: none;
+      font-size: 15px;
+      letter-spacing: normal;
+      text-decoration: underline;
+    }
     @media (max-height: 510px) {
       main { --cat: 110px; }
       form { padding: 17px 24px 3px; }
@@ -142,9 +188,20 @@
       input, button { height: 44px; }
       button { margin-top: 10px; font-size: 18px; }
       #status { margin-top: 8px; }
+      #request:not([hidden]) { margin-top: 6px; min-height: 44px; }
     }
     @media (max-height: 359px) {
-      main { --cat: 88px; padding-top: 6px; padding-bottom: 14px; }
+      main { --cat: 88px; padding-top: 14px; padding-bottom: 14px; }
+    }
+    @media (max-height: 420px) and (min-width: 430px) {
+      form:has(#mailHelp:not([hidden])) { margin-top: 0; padding-top: 10px; }
+      form:has(#mailHelp:not([hidden])) .cat {
+        width: 54px;
+        top: 6px;
+        left: 16px;
+        transform: none;
+      }
+      #mailHelp { padding: 5px 0 0; }
     }
   </style>
 </head>
@@ -201,8 +258,24 @@
       </label>
       <button id="enter" type="submit">进入小岛</button>
       <p id="status" role="status"></p>
+      <a id="request" hidden>
+        <svg viewBox="0 0 32 28" aria-hidden="true">
+          <g stroke="#864722" stroke-width="1.9" stroke-linejoin="round">
+            <rect x="2" y="4" width="28" height="21" rx="4" fill="#ffc763"/>
+            <path d="M4 23l12-10 12 10" fill="#ffdd8a"/>
+            <path d="M3 6l11 10q2 2 4 0L29 6Q28 4 26 4H6Q4 4 3 6Z" fill="#fff4ce"/>
+            <path d="M16 20C6 14 13 10 16 13C19 10 26 14 16 20Z" fill="#ff8665" stroke-width="1.4"/>
+          </g>
+        </svg>
+        邮件申请试玩口令
+      </a>
+      <div id="mailHelp" hidden>
+        <div id="mailHint" role="status">没打开邮件应用？可复制邮箱</div>
+        <span id="address"></span>
+        <button id="copyEmail" type="button" aria-label="复制邮箱">复制</button>
+      </div>
     </form>
   </main>
-  <script src="unlock.js" data-file="419de270ec19bfc5.bin" defer></script>
+  <script src="unlock.js?v=2" data-file="419de270ec19bfc5.bin" data-email="lbx9707@163.com" defer></script>
 </body>
 </html>

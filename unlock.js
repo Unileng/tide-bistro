@@ -8,6 +8,35 @@
   const worker = navigator.serviceWorker;
   let download;
 
+  function setupMail(email) {
+    const request = document.getElementById('request');
+    if (!request || !email) return;
+    const address = document.getElementById('address');
+    const hint = document.getElementById('mailHint');
+    const help = document.getElementById('mailHelp');
+    const originalHint = hint.textContent;
+    // Only use public, fixed text. Never include the password, URL or save data.
+    const subject = '《潮汐食堂》试玩口令申请';
+    const body = '你好！\r\n\r\n我想申请体验《潮汐食堂》，请将试玩口令回复到这封邮件。谢谢！';
+    request.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    address.textContent = email;
+    request.hidden = false;
+    request.addEventListener('click', () => {
+      hint.textContent = originalHint;
+      help.hidden = false;
+    });
+    document.getElementById('copyEmail').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        hint.textContent = '已复制，请在邮件应用中发送申请';
+      } catch {
+        window.getSelection()?.selectAllChildren(address);
+        hint.textContent = '请手动复制下方邮箱';
+      }
+    });
+  }
+  setupMail(document.currentScript.dataset.email);
+
   async function unpack(password) {
     const bytes = await download;
     const secret = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
